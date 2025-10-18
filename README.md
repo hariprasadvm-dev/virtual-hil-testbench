@@ -149,6 +149,7 @@ cd qt_gui/build
 ---
 
 ## Example GUI
+<img width="746" height="381" alt="image" src="https://github.com/user-attachments/assets/05de06b8-cf97-4f19-8bd4-c9045a3d0d4c" />
 
 
 ---
