@@ -1,0 +1,5 @@
+<RCC>
+	<qresource prefix="/icons">
+		<!-- add icon files here -->
+	</qresource>
+</RCC>

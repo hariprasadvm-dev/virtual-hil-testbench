@@ -1,0 +1,63 @@
+# version: "3.9"
+
+# services:
+#   vehicle_dynamics:
+#     build: ./sim_containers/vehicle_dynamics
+#     container_name: vehicle_dynamics
+#     ports:
+#       - "5000:5000"
+
+#   sensor_sim:
+#     build: ./sim_containers/sensor_sim
+#     container_name: sensor_sim
+#     ports:
+#       - "6000:6000"
+#     depends_on:
+#       - vehicle_dynamics
+
+#   controller:
+#     build: ./sim_containers/controller
+#     container_name: controller
+#     ports:
+#       - "7000:7000"
+#     depends_on:
+#       - vehicle_dynamics
+#       - sensor_sim
+
+
+
+
+#########
+
+
+version: "3.9"
+
+services:
+  vehicle_dynamics:
+    build: ./sim_containers/vehicle_dynamics
+    container_name: vehicle_dynamics
+    ports:
+      - "5000:5000"
+    command: python app.py
+    restart: unless-stopped
+
+  sensor_sim:
+    build: ./sim_containers/sensor_sim
+    container_name: sensor_sim
+    ports:
+      - "6000:6000"
+    depends_on:
+      - vehicle_dynamics
+    command: python app.py
+    restart: unless-stopped
+
+  controller:
+    build: ./sim_containers/controller
+    container_name: controller
+    ports:
+      - "7000:7000"
+    depends_on:
+      - vehicle_dynamics
+      - sensor_sim
+    command: python app.py
+    restart: unless-stopped
